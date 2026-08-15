@@ -1,11 +1,13 @@
 import { useParallax } from '../../scroll/useReveal'
+import { usePointerDepth } from '../../scroll/usePointerDepth'
 
 export default function Hero() {
   const fotoRef = useParallax(40)
+  const tiltRef = usePointerDepth(5)
   return (
     <header className="hero">
       <div className="wrap grid">
-        <div className="hero-img">
+        <div className="hero-img" ref={tiltRef}>
           <img ref={fotoRef} src="/img/hudson-hero.jpg" alt="Hudson Brendon" />
         </div>
         <div>

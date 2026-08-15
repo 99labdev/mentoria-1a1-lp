@@ -5,6 +5,18 @@ const CARDS = [
 ]
 
 import { useReveal } from '../../scroll/useReveal'
+import { usePointerDepth } from '../../scroll/usePointerDepth'
+
+function MetodoCard({ card }) {
+  const tiltRef = usePointerDepth(4)
+  return (
+    <div className="mcard" data-reveal ref={tiltRef}>
+      <span className="num">{card.num}</span>
+      <h3>{card.h}</h3>
+      <p>{card.p}</p>
+    </div>
+  )
+}
 
 export default function Metodo() {
   const ref = useReveal()
@@ -18,11 +30,7 @@ export default function Metodo() {
         </div>
         <div className="cards3">
           {CARDS.map((c) => (
-            <div className="mcard" data-reveal key={c.num}>
-              <span className="num">{c.num}</span>
-              <h3>{c.h}</h3>
-              <p>{c.p}</p>
-            </div>
+            <MetodoCard card={c} key={c.num} />
           ))}
         </div>
       </div>

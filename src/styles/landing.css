@@ -22,6 +22,10 @@ nav .aplicar:hover{background:var(--coral-h)}
 .hero p.sub{margin-top:20px}
 .hero-img,.provaimg,.mentor .foto{will-change:transform}
 body{overflow-x:hidden}
+.hero .grid{perspective:1200px}
+.cards3{perspective:1000px}
+.hero-img,.mcard{transform-style:preserve-3d}
+.mcard{will-change:transform}
 
 /* TICKER */
 .ticker{border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg2);padding:16px 0;overflow:hidden}
