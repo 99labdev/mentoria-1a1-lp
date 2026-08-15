@@ -1,4 +1,5 @@
 import { useLenis } from '../scroll/useLenis'
+import Backdrop from '../three/Backdrop'
 import Nav from './sections/Nav'
 import Hero from './sections/Hero'
 import Ticker from './sections/Ticker'
@@ -17,6 +18,7 @@ export default function Landing() {
   useLenis()
   return (
     <>
+      <Backdrop />
       <Nav />
       <Hero />
       <Ticker />
