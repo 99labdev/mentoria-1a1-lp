@@ -1,8 +1,10 @@
-// ScreenQuad (drei) já entrega posições em clip space — o vertex só repassa.
+// ScreenQuad (drei) só fornece o atributo "position" (sem "uv") — derivar vUv
+// direto da position em clip space, senão o three injeta uv=[0,0] pra todo
+// vértice (defaultAttributeValues) e a tela inteira vira uma cor só.
 export const vertexShader = /* glsl */ `
   varying vec2 vUv;
   void main() {
-    vUv = uv;
+    vUv = position.xy * 0.5 + 0.5;
     gl_Position = vec4(position.xy, 1.0, 1.0);
   }
 `
@@ -54,12 +56,13 @@ export const fragmentShader = /* glsl */ `
     float n = fbm(p * 2.4 + vec2(0.0, t));
     n = pow(smoothstep(0.25, 0.95, n), 1.6);
 
-    vec3 col = mix(uBg, uAccent, n * 0.55);
+    vec3 col = mix(uBg, uAccent, n * 0.40);
     col = mix(col, uAccent2, smoothstep(0.6, 1.0, n) * 0.18);
 
     float vig = smoothstep(1.15, 0.25, length(p));
     col *= mix(0.55, 1.0, vig);
 
     gl_FragColor = vec4(col, 1.0);
+    #include <colorspace_fragment>
   }
 `
