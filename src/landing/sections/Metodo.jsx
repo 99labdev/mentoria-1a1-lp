@@ -4,18 +4,21 @@ const CARDS = [
   { num: '03', h: 'Meu olho no teu negócio', p: <>Toda semana, individual, cara a cara. Vamos entrar no <b>teu produto, teu conteúdo, teu funil</b>. Não é turma. São encontros só teus. Você trava, eu destravo.</> },
 ]
 
+import { useReveal } from '../../scroll/useReveal'
+
 export default function Metodo() {
+  const ref = useReveal()
   return (
-    <section id="metodo">
+    <section id="metodo" ref={ref}>
       <div className="wrap">
-        <div className="sechead">
+        <div className="sechead" data-reveal>
           <span className="kicker coral">METODOLOGIA</span>
           <h2 style={{ marginTop: 14 }}>Três coisas. <span className="hot">Só três.</span></h2>
           <p className="sub" style={{ marginTop: 16 }}>Não é curso, não é aula, não é framework. É como <b>eu rodo minha operação</b>, transplantado pro teu negócio.</p>
         </div>
         <div className="cards3">
           {CARDS.map((c) => (
-            <div className="mcard" key={c.num}>
+            <div className="mcard" data-reveal key={c.num}>
               <span className="num">{c.num}</span>
               <h3>{c.h}</h3>
               <p>{c.p}</p>

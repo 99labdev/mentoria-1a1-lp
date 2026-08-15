@@ -7,18 +7,21 @@ const ITENS = [
   { ic: '◈', body: <>Quer <b>alguém do teu lado</b> olhando pro TEU negócio — não turma de 500 assistindo aula.</> },
 ]
 
+import { useReveal } from '../../scroll/useReveal'
+
 export default function Checks() {
+  const ref = useReveal()
   return (
-    <section>
+    <section ref={ref}>
       <div className="wrap">
-        <div className="sechead">
+        <div className="sechead" data-reveal>
           <span className="kicker coral">É PRA MIM?</span>
           <h2 style={{ marginTop: 14 }}>Não é pra todo mundo. <span className="hot">Nem quero.</span></h2>
           <p className="sub" style={{ marginTop: 16 }}>Se você se ver em <b>3 ou mais</b> abaixo, aplica. Se não, não perde teu tempo.</p>
         </div>
         <div className="checks">
           {ITENS.map((item, i) => (
-            <div className="check" key={i}>
+            <div className="check" data-reveal key={i}>
               <span className="ic">{item.ic}</span>
               <span>{item.body}</span>
             </div>

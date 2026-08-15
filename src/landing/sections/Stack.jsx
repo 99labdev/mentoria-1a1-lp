@@ -9,11 +9,14 @@ const ITENS = [
   <><b>+30 dias</b> de acompanhamento depois do último encontro</>,
 ]
 
+import { useReveal } from '../../scroll/useReveal'
+
 export default function Stack() {
+  const ref = useReveal()
   return (
-    <section>
+    <section ref={ref}>
       <div className="wrap">
-        <div className="sechead" style={{ textAlign: 'center' }}>
+        <div className="sechead" style={{ textAlign: 'center' }} data-reveal>
           <span className="kicker">O QUE VOCÊ LEVA</span>
           <h2 style={{ marginTop: 14 }}>O que eu uso <span style={{ color: 'var(--muted)' }}>todo dia</span>. No teu colo.</h2>
           <p className="sub" style={{ margin: '16px auto 0' }}>Tudo que roda na minha operação — skills, automações, segundo cérebro — você recebe direto, adaptado pro teu negócio.</p>
@@ -22,7 +25,7 @@ export default function Stack() {
           <span className="pill">Stack completa</span>
           <ul>
             {ITENS.map((item, i) => (
-              <li key={i}><span className="ck">✓</span><span>{item}</span></li>
+              <li data-reveal key={i}><span className="ck">✓</span><span>{item}</span></li>
             ))}
           </ul>
           <div className="center">

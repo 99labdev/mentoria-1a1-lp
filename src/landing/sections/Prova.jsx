@@ -1,8 +1,12 @@
+import { useReveal, useParallax } from '../../scroll/useReveal'
+
 export default function Prova() {
+  const ref = useReveal()
+  const fotoRef = useParallax(40)
   return (
-    <section>
+    <section ref={ref}>
       <div className="wrap split">
-        <div>
+        <div data-reveal>
           <span className="kicker coral">PROVA AO VIVO</span>
           <h2 style={{ margin: '14px 0 22px' }}>
             Não é teoria. É o <span className="hot">meu sistema</span> rodando agora.
@@ -16,8 +20,8 @@ export default function Prova() {
             <span className="badge">Plataforma própria no ar</span>
           </div>
         </div>
-        <div className="provaimg">
-          <img src="/img/hudson-work.jpg" alt="Hudson Brendon operando com Claude Code" />
+        <div className="provaimg" data-reveal>
+          <img ref={fotoRef} src="/img/hudson-work.jpg" alt="Hudson Brendon operando com Claude Code" />
         </div>
       </div>
     </section>

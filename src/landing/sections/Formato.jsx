@@ -13,18 +13,21 @@ const FRENTES = [
   },
 ]
 
+import { useReveal } from '../../scroll/useReveal'
+
 export default function Formato() {
+  const ref = useReveal()
   return (
-    <section id="formato">
+    <section id="formato" ref={ref}>
       <div className="wrap">
-        <div className="sechead">
+        <div className="sechead" data-reveal>
           <span className="kicker coral">FORMATO</span>
           <h2 style={{ marginTop: 14 }}>4 encontros. Todos <span className="hot">só teus.</span></h2>
           <p className="sub" style={{ marginTop: 16 }}>Individual do início ao fim — <b>sem turma, sem ouvinte</b>. Direto comigo, do primeiro ao último encontro. Duas frentes, uma operação: a tua.</p>
         </div>
         <div className="cards2">
           {FRENTES.map((f) => (
-            <div className="fcard" key={f.pill}>
+            <div className="fcard" data-reveal key={f.pill}>
               <span className="pill">{f.pill}</span>
               <h3>{f.h}</h3>
               <p>{f.p}</p>

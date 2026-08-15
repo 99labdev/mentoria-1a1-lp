@@ -7,17 +7,20 @@ const PERGUNTAS = [
   ['Quantas vagas?', 'Pouquíssimas por vez — é 1-a-1 de verdade, comigo dividindo a agenda entre poucos mentorados. Quando a agenda fecha, fecho as aplicações sem aviso.'],
 ]
 
+import { useReveal } from '../../scroll/useReveal'
+
 export default function Faq() {
+  const ref = useReveal()
   return (
-    <section>
+    <section ref={ref}>
       <div className="wrap">
-        <div className="sechead">
+        <div className="sechead" data-reveal>
           <span className="kicker coral">FAQ</span>
           <h2 style={{ marginTop: 14 }}>O que todo mundo pergunta.</h2>
         </div>
         <div className="faq">
           {PERGUNTAS.map(([q, a]) => (
-            <details key={q}>
+            <details data-reveal key={q}>
               <summary>{q}</summary>
               <div className="a">{a}</div>
             </details>

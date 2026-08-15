@@ -1,9 +1,12 @@
+import { useParallax } from '../../scroll/useReveal'
+
 export default function Hero() {
+  const fotoRef = useParallax(40)
   return (
     <header className="hero">
       <div className="wrap grid">
         <div className="hero-img">
-          <img src="/img/hudson-hero.jpg" alt="Hudson Brendon" />
+          <img ref={fotoRef} src="/img/hudson-hero.jpg" alt="Hudson Brendon" />
         </div>
         <div>
           <span className="kicker">MENTORIA INDIVIDUAL · 99LABDEV · VAGAS LIMITADAS</span>
