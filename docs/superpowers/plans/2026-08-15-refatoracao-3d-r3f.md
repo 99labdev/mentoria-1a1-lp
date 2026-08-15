@@ -1055,10 +1055,14 @@ git commit -m "feat: smooth scroll com Lenis sincronizado ao GSAP ScrollTrigger"
 
 ```js
 // ScreenQuad (drei) já entrega posições em clip space — o vertex só repassa.
+// ATENÇÃO: a geometria do ScreenQuad define APENAS o atributo `position` — não
+// existe `uv`. Usar `vUv = uv` compila (o ShaderMaterial injeta o attribute),
+// mas o three manda [0,0] para todo vértice e vUv fica constante: a tela inteira
+// vira uma cor chapada. A UV tem que sair da própria position em clip space.
 export const vertexShader = /* glsl */ `
   varying vec2 vUv;
   void main() {
-    vUv = uv;
+    vUv = position.xy * 0.5 + 0.5;
     gl_Position = vec4(position.xy, 1.0, 1.0);
   }
 `
@@ -1110,13 +1114,17 @@ export const fragmentShader = /* glsl */ `
     float n = fbm(p * 2.4 + vec2(0.0, t));
     n = pow(smoothstep(0.25, 0.95, n), 1.6);
 
-    vec3 col = mix(uBg, uAccent, n * 0.55);
+    vec3 col = mix(uBg, uAccent, n * 0.40);
     col = mix(col, uAccent2, smoothstep(0.6, 1.0, n) * 0.18);
 
     float vig = smoothstep(1.15, 0.25, length(p));
     col *= mix(0.55, 1.0, vig);
 
     gl_FragColor = vec4(col, 1.0);
+    // OBRIGATÓRIO: ShaderMaterial cru escreve direto no framebuffer sRGB. As
+    // uniforms vêm de THREE.Color (já convertidas para linear), então sem este
+    // chunk o charcoal #202118 renderiza quase preto.
+    #include <colorspace_fragment>
   }
 `
 ```
