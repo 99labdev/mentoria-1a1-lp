@@ -3,7 +3,7 @@ export default function Cap03Prova() {
     <section className="chapter" data-chapter="3">
       <div className="chapter-inner chapter-split">
         <div className="veil">
-          <span className="chapter-num">03 / 07</span>
+          <span className="chapter-num">03 / 10</span>
           <span className="kicker coral">PROVA AO VIVO</span>
           <h2 className="chapter-title">
             Não é teoria. É o <span className="hot">meu sistema</span> rodando agora.

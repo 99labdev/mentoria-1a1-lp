@@ -3,7 +3,7 @@ export default function Cap01Hero() {
     <section className="chapter" data-chapter="1">
       <div className="chapter-inner chapter-split">
         <div className="veil">
-          <span className="chapter-num">01 / 07</span>
+          <span className="chapter-num">01 / 10</span>
           <span className="kicker">MENTORIA INDIVIDUAL · 99LABDEV · VAGAS LIMITADAS</span>
           <h1 className="chapter-title">
             Tua <span className="hot">operação</span> inteira rodando com Claude Code. Em 4 semanas. <span className="hot">1-a-1</span>.

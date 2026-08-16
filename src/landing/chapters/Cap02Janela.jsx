@@ -3,7 +3,7 @@ export default function Cap02Janela() {
     <section className="chapter" id="janela" data-chapter="2">
       <div className="chapter-inner chapter-split">
         <div className="veil">
-          <span className="chapter-num">02 / 07</span>
+          <span className="chapter-num">02 / 10</span>
           <span className="kicker coral">A JANELA</span>
           <h2 className="chapter-title">
             Todo negócio vai rodar assim. Quem monta <span className="hot">primeiro</span>, cobra na frente.

@@ -7,12 +7,12 @@ const PERGUNTAS = [
   ['Quantas vagas?', 'Pouquíssimas por vez — é 1-a-1 de verdade, comigo dividindo a agenda entre poucos mentorados. Quando a agenda fecha, fecho as aplicações sem aviso.'],
 ]
 
-export default function Cap07Faq() {
+export default function Cap09Faq() {
   return (
-    <section className="chapter chapter--flow" data-chapter="7">
+    <section className="chapter" data-chapter="9">
       <div className="chapter-inner">
         <div className="veil">
-          <span className="chapter-num">07 / 07</span>
+          <span className="chapter-num">09 / 10</span>
           <span className="kicker coral">FAQ</span>
           <h2 className="chapter-title" style={{ fontSize: 'clamp(36px,6vw,86px)' }}>O que todo mundo pergunta.</h2>
         </div>
@@ -25,14 +25,6 @@ export default function Cap07Faq() {
           ))}
         </div>
         <div style={{ textAlign: 'center', marginTop: 40 }}>
-          <a className="btn" href="/aplicar/">Aplicar pra call <span className="arr">→</span></a>
-        </div>
-        <div className="veil" style={{ marginTop: 80, textAlign: 'center' }}>
-          <span className="kicker">PRÓXIMO PASSO</span>
-          <h2 className="chapter-title" style={{ fontSize: 'clamp(40px,7vw,104px)' }}>
-            Eu leio <span style={{ color: 'var(--muted)' }}>cada aplicação</span>. Não tem robô.
-          </h2>
-          <p className="chapter-lead" style={{ margin: '0 auto 32px' }}>2 minutos. 10 perguntas. Se fizer sentido, te chamo pra call. Se não, te falo direto.</p>
           <a className="btn" href="/aplicar/">Aplicar pra call <span className="arr">→</span></a>
         </div>
       </div>

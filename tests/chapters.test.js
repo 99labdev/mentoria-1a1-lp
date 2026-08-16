@@ -1,7 +1,7 @@
 import { CHAPTERS, keyframeAt } from '../src/scroll/chapters'
 
-test('são 7 capítulos, em ordem', () => {
-  expect(CHAPTERS).toHaveLength(7)
+test('são 10 capítulos, em ordem', () => {
+  expect(CHAPTERS).toHaveLength(10)
   CHAPTERS.forEach((c, i) => expect(c.id).toBe(i + 1))
 })
 
@@ -18,8 +18,6 @@ test('todo capítulo tem keyframe completo', () => {
     expect(c.monolith.position).toHaveLength(3)
     expect(c.monolith.rotation).toHaveLength(3)
     expect(typeof c.monolith.scale).toBe('number')
-    expect(Array.isArray(c.screen.lines)).toBe(true)
-    expect(c.screen.lines.length).toBeGreaterThan(0)
   })
 })
 

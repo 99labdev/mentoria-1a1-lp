@@ -7,9 +7,9 @@ test('hero traz a headline de conversão', () => {
   expect(h1).toHaveTextContent('Tua operação inteira rodando com Claude Code. Em 4 semanas. 1-a-1.')
 })
 
-test('a página tem os 7 capítulos', () => {
+test('a página tem os 10 capítulos', () => {
   const { container } = render(<Landing />)
-  expect(container.querySelectorAll('.chapter')).toHaveLength(7)
+  expect(container.querySelectorAll('.chapter')).toHaveLength(10)
 })
 
 test('a seção de qualificação tem os 6 critérios', () => {

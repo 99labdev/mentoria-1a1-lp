@@ -1,83 +1,16 @@
 // Keyframes da cena, um por capítulo. Dados puros de propósito: são lidos a
 // 60fps dentro do useFrame e precisam ser interpoláveis por índice, sem React.
 export const CHAPTERS = [
-  {
-    id: 1,
-    slug: 'hero',
-    anchor: null,
-    range: [0, 0.16],
-    monolith: { position: [0, 0, 0], rotation: [0, 0, 0], scale: 1 },
-    screen: {
-      title: 'claude code',
-      lines: ['> claude code', '> montando operação...', '> instagram: online', '> funil: captando'],
-    },
-  },
-  {
-    id: 2,
-    slug: 'janela',
-    anchor: 'janela',
-    range: [0.16, 0.31],
-    monolith: { position: [1.6, 0, -1], rotation: [0, -0.7, 0], scale: 1.05 },
-    screen: {
-      title: 'operação 24/7',
-      lines: ['> uptime: 24/7', '> posta · capta · vende', '> sozinha'],
-    },
-  },
-  {
-    id: 3,
-    slug: 'prova',
-    anchor: null,
-    range: [0.31, 0.46],
-    monolith: { position: [-1.8, -0.2, -0.5], rotation: [0, 0.5, 0.05], scale: 0.95 },
-    screen: {
-      title: 'ao vivo',
-      lines: ['> reel publicado ok', '> lead -> whatsapp ok', '> deploy ok'],
-    },
-  },
-  {
-    id: 4,
-    slug: 'metodo',
-    anchor: 'metodo',
-    range: [0.46, 0.62],
-    monolith: { position: [0, 0.1, -1.5], rotation: [0.1, 0.35, 0], scale: 1.15 },
-    screen: {
-      title: 'três coisas',
-      lines: ['01 · operação', '02 · segundo cérebro', '03 · meu olho no teu'],
-    },
-  },
-  {
-    id: 5,
-    slug: 'mentor',
-    anchor: 'mentor',
-    range: [0.62, 0.76],
-    monolith: { position: [2.2, -0.3, -3], rotation: [0, -1.1, -0.05], scale: 0.8 },
-    screen: {
-      title: '99labdev',
-      lines: ['> hudson brendon', '> 15+ anos', '> @99hud'],
-    },
-  },
-  {
-    id: 6,
-    slug: 'formato',
-    anchor: 'formato',
-    range: [0.76, 0.9],
-    monolith: { position: [-1.2, 0, -1.2], rotation: [0, 0.8, 0], scale: 1.1 },
-    screen: {
-      title: '4 encontros',
-      lines: ['> frente 1: operação', '> frente 2: agentes', '> +30 dias'],
-    },
-  },
-  {
-    id: 7,
-    slug: 'faq',
-    anchor: null,
-    range: [0.9, 1],
-    monolith: { position: [0, 0, 0.5], rotation: [0, 0, 0], scale: 1.25 },
-    screen: {
-      title: 'aplicar',
-      lines: ['> vagas: poucas', '> leio cada aplicação', '> _'],
-    },
-  },
+  { id: 1, slug: 'hero', anchor: null, range: [0, 0.1], monolith: { position: [0, 0, 0], rotation: [0, 0, 0], scale: 1 } },
+  { id: 2, slug: 'janela', anchor: 'janela', range: [0.1, 0.2], monolith: { position: [0.5, 0, -0.2], rotation: [0, -0.2, 0], scale: 1.02 } },
+  { id: 3, slug: 'prova', anchor: null, range: [0.2, 0.3], monolith: { position: [1, 0, -0.4], rotation: [0, -0.4, 0], scale: 1.05 } },
+  { id: 4, slug: 'checks', anchor: null, range: [0.3, 0.4], monolith: { position: [1.5, -0.1, -0.6], rotation: [0, -0.6, 0.02], scale: 1.08 } },
+  { id: 5, slug: 'metodo', anchor: 'metodo', range: [0.4, 0.5], monolith: { position: [2, -0.2, -0.8], rotation: [0, -0.8, 0.03], scale: 1.1 } },
+  { id: 6, slug: 'mentor', anchor: 'mentor', range: [0.5, 0.6], monolith: { position: [1.5, -0.1, -1], rotation: [0, -0.5, -0.02], scale: 0.95 } },
+  { id: 7, slug: 'formato', anchor: 'formato', range: [0.6, 0.7], monolith: { position: [1, 0, -1.2], rotation: [0, -0.2, -0.04], scale: 0.9 } },
+  { id: 8, slug: 'stack', anchor: null, range: [0.7, 0.8], monolith: { position: [0.5, 0.1, -1.4], rotation: [0, 0.1, 0], scale: 0.92 } },
+  { id: 9, slug: 'faq', anchor: null, range: [0.8, 0.9], monolith: { position: [0, 0.1, -1.6], rotation: [0, 0.3, 0.02], scale: 0.95 } },
+  { id: 10, slug: 'cta', anchor: null, range: [0.9, 1], monolith: { position: [0, 0, -1.8], rotation: [0, 0, 0], scale: 1 } },
 ]
 
 function lerp(a, b, t) {
