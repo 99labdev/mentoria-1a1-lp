@@ -246,14 +246,6 @@ a.wpp:hover{background:var(--coral-h)}
 
 <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@25/build/js/intlTelInput.min.js"></script>
 <script>
-// === SUPABASE (projeto de leads do 99lab) ===
-// TODO: preencha com o SEU projeto Supabase antes de publicar.
-// A tabela precisa de uma RPC security-definer `mentoria_upsert(p jsonb)`
-// que faz UPSERT em `mentoria_aplicacoes` (sem policy de SELECT/UPDATE anon).
-const SUPABASE_URL = 'https://SEU-PROJETO.supabase.co';
-const SUPABASE_KEY = 'SUA_PUBLISHABLE_KEY_AQUI';
-const TABLE = 'mentoria_aplicacoes';
-
 // === WHATSAPP DE DESTINO (formato E.164 sem +) ===
 const WPP_NUM = '5584996247004';
 
@@ -262,38 +254,11 @@ const steps = ['intro','1','2','3','4','5','6','7','8','9','10','final'];
 let current = 0;
 const answers = {};
 
-// UUID persistente pra progressive save (UPSERT)
-const LEAD_ID = (crypto.randomUUID ? crypto.randomUUID() : Date.now()+'-'+Math.random().toString(36).slice(2));
-
 // UTM capture
 const qs = new URLSearchParams(location.search);
 ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(k=>{
   if(qs.get(k)) answers[k] = qs.get(k);
 });
-answers.user_agent = navigator.userAgent;
-answers.referrer = document.referrer || null;
-
-// Fields válidos na tabela (evita mandar coisas extras)
-const DB_FIELDS = ['name','email','whatsapp','instagram','momento','faturamento','experiencia_ia','motivo','investimento','urgencia','utm_source','utm_medium','utm_campaign','utm_content','utm_term','user_agent','referrer'];
-
-async function saveProgress(stepIdx, extra){
-  const body = { id: LEAD_ID, last_step: stepIdx, updated_at: new Date().toISOString() };
-  DB_FIELDS.forEach(f => { if (answers[f] !== undefined && answers[f] !== null && answers[f] !== '') body[f] = answers[f]; });
-  if (extra) Object.assign(body, extra);
-  try {
-    // UPSERT via RPC security definer (sem policy de SELECT/UPDATE anon —
-    // ninguém lê os leads pela anon key; padrão das LPs do Max)
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/mentoria_upsert`, {
-      method:'POST',
-      headers:{
-        'Content-Type':'application/json',
-        'apikey': SUPABASE_KEY
-      },
-      body: JSON.stringify({ p: body })
-    });
-    if (!res.ok) console.warn('Save failed', res.status, await res.text());
-  } catch(err) { console.warn('Save error:', err); }
-}
 
 function screenEl(i){ return document.querySelector(`.screen[data-step="${steps[i]}"]`); }
 
@@ -314,11 +279,6 @@ function goTo(i){
   document.getElementById('nav-back').disabled = current<=1;
   // autofocus input
   setTimeout(()=>{ const inp = to.querySelector('input,textarea'); if(inp && window.innerWidth>600) inp.focus(); },480);
-  // Progressive save: só grava quando já tem whatsapp preenchido
-  // (evita "leads fantasmas" que só carregaram a tela e saíram)
-  if(steps[current] !== 'intro' && steps[current] !== 'final' && answers.whatsapp) {
-    saveProgress(qIndex);
-  }
 }
 
 function startForm(){ goTo(1); }
@@ -388,30 +348,8 @@ document.addEventListener('keydown',e=>{
   }
 });
 
-// === SCORING calibrado pra ticket R$10K ===
-// "quente" = tem o dinheiro DECLARADO (8k+) e perfil pra usar agora.
-// faturamento pesa mais: quem fatura 10k+/mês paga 10k com fluxo de caixa.
-function computeScore(a){
-  let s = 0;
-  s += ({zero:0, ate_3k:4, '3k_10k':10, '10k_30k':20, '30k_mais':25})[a.faturamento] ?? 0;
-  s += ({nenhuma:4, chatgpt:8, testei_claude:12, uso_avancado:15})[a.experiencia_ia] ?? 0;
-  s += ({menos_2500:0, '2500_5k':10, '5k_8k':22, '8k_15k':36, '15k_mais':40})[a.investimento] ?? 0;
-  s += ({imediato:20, proximas_semanas:12, pesquisando:2})[a.urgencia] ?? 0;
-  return s; // max 100
-}
-
 // === SUBMIT ===
-async function submit(){
-  const score = computeScore(answers);
-  // regras pro ticket de R$10K:
-  // - menos de R$2.500 declarado = descartado, independente do resto
-  // - QUENTE exige investimento declarado 8k+ (senão não paga 10k) + score >= 65
-  // - MORNO = score >= 45 (ex.: declarou 5-8k mas fatura bem e tá com pressa → negociável)
-  const temQuantia = ['8k_15k','15k_mais'].includes(answers.investimento);
-  const temperatura = answers.investimento==='menos_2500' ? 'descartado'
-    : (temQuantia && score>=65) ? 'quente' : score>=45 ? 'morno' : 'frio';
-  await saveProgress(11, { score, temperatura, completed: true, completed_at: new Date().toISOString() });
-
+function submit(){
   // Personaliza o botão WhatsApp da tela final com nome + link direto pro Max
   const primeiroNome = (answers.name || '').trim().split(/\s+/)[0] || '';
   const PERGUNTAS = {
