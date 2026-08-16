@@ -1,4 +1,5 @@
 import { useLenis } from '../scroll/useLenis'
+import Scene from '../three/Scene'
 import Nav from './sections/Nav'
 import Cap01Hero from './chapters/Cap01Hero'
 import Cap02Janela from './chapters/Cap02Janela'
@@ -13,6 +14,7 @@ export default function Landing() {
   useLenis()
   return (
     <>
+      <Scene />
       <Nav />
       <Cap01Hero />
       <Cap02Janela />
