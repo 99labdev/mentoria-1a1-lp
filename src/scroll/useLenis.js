@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import Lenis from 'lenis'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { scrollState } from './scrollStore'
+import { scrollState, lenisRef } from './scrollStore'
 import { prefersReducedMotion } from './motion'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -13,6 +13,7 @@ export function useLenis() {
     if (prefersReducedMotion()) return
 
     const lenis = new Lenis({ duration: 1.1, lerp: 0.1 })
+    lenisRef.current = lenis
 
     const onScroll = ({ progress, velocity }) => {
       scrollState.progress = progress
@@ -34,6 +35,7 @@ export function useLenis() {
       window.removeEventListener('load', refresh)
       gsap.ticker.remove(raf)
       lenis.destroy()
+      lenisRef.current = null
     }
   }, [])
 }
