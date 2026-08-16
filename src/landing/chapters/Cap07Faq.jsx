@@ -9,7 +9,7 @@ const PERGUNTAS = [
 
 export default function Cap07Faq() {
   return (
-    <section className="chapter" data-chapter="7">
+    <section className="chapter chapter--flow" data-chapter="7">
       <div className="chapter-inner">
         <div className="veil">
           <span className="chapter-num">07 / 07</span>

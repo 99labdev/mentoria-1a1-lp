@@ -15,7 +15,7 @@ const CARDS = [
 
 export default function Cap04Metodo() {
   return (
-    <section className="chapter" id="metodo" data-chapter="4">
+    <section className="chapter chapter--flow" id="metodo" data-chapter="4">
       <div className="chapter-inner">
         <div className="veil">
           <span className="chapter-num">04 / 07</span>

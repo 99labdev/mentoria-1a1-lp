@@ -1,9 +1,34 @@
-/* Cada capítulo ocupa a tela inteira. O conteúdo fica acima da cena (z-index 1);
-   o canvas vive em z-index -1 (classe .scene, em base.css). */
-.chapter{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:96px 0}
+/* Sticky stacking: cada capítulo gruda no topo (position:sticky) e o
+   próximo desliza por cima, cobrindo-o (fundo opaco + z-index crescente).
+   Todos os capítulos são irmãos diretos (Landing.jsx) — compartilham o
+   mesmo containing block, o que dá a cada um o espaço de percurso pra
+   ficar grudado antes de soltar pro próximo assumir.
+   .chapter--flow é pros capítulos densos demais pra caber numa viewport
+   (04, 05, 06, 07 — cada um funde duas seções antigas): grudar esses
+   esconderia o conteúdo abaixo da dobra enquanto presos. Em vez disso eles
+   ficam em flow normal (position:relative, sem sticky) — todo o conteúdo
+   passa pela tela via scroll comum — mas continuam com z-index crescente
+   (por isso position:relative e não static: z-index só funciona em
+   elemento posicionado) pra ainda deslizar por cima do capítulo anterior.
+   Ver src/scroll/useStack.js pro encolher/escurecer via ScrollTrigger. */
+.chapter{position:sticky;top:0;z-index:1;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:64px 0;background:var(--bg);border-radius:24px 24px 0 0}
+.chapter--flow{position:relative;border-radius:0}
+.chapter[data-chapter="1"]{z-index:1}
+.chapter[data-chapter="2"]{z-index:2}
+.chapter[data-chapter="3"]{z-index:3}
+.chapter[data-chapter="4"]{z-index:4}
+.chapter[data-chapter="5"]{z-index:5}
+.chapter[data-chapter="6"]{z-index:6}
+.chapter[data-chapter="7"]{z-index:7}
+@media(max-width:760px){
+  .chapter{position:static;border-radius:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .chapter{position:static;border-radius:0;transform:none;filter:none}
+}
 .chapter-inner{max-width:1180px;margin:0 auto;padding:0 32px;width:100%}
 .chapter-num{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;color:var(--amarelo);display:block;margin-bottom:18px}
-.chapter-title{font-family:'Raleway',sans-serif;font-weight:800;font-size:clamp(48px,9vw,140px);line-height:.94;letter-spacing:-.02em;margin-bottom:28px}
+.chapter-title{font-family:'Raleway',sans-serif;font-weight:800;font-size:clamp(34px,min(5.2vw,6.5vh),76px);line-height:.94;letter-spacing:-.02em;margin-bottom:28px}
 .chapter-lead{color:var(--ink2);font-size:clamp(17px,1.5vw,21px);max-width:620px;margin-bottom:16px}
 .chapter-split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
 @media(max-width:900px){.chapter-split{grid-template-columns:1fr;gap:40px}}

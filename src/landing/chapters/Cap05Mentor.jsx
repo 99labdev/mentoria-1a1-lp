@@ -7,7 +7,7 @@ const STATS = [
 
 export default function Cap05Mentor() {
   return (
-    <section className="chapter" id="mentor" data-chapter="5">
+    <section className="chapter chapter--flow" id="mentor" data-chapter="5">
       <div className="chapter-inner chapter-split">
         <div className="chapter-figure">
           <img src="/img/hudson-perfil.jpg" alt="Hudson Brendon" />

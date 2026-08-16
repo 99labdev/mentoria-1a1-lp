@@ -21,7 +21,6 @@ nav .aplicar:hover{background:var(--coral-h)}
 .badge{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink2);border:1px solid var(--border);border-radius:999px;padding:7px 16px;background:var(--bg2)}
 .hero p.sub{margin-top:20px}
 .hero-img,.provaimg,.mentor .foto{will-change:transform}
-body{overflow-x:hidden}
 .hero .grid{perspective:1200px}
 .cards3{perspective:1000px}
 .hero-img,.mcard{transform-style:preserve-3d}

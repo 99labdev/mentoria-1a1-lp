@@ -1,4 +1,5 @@
 import { useLenis } from '../scroll/useLenis'
+import { useStack } from '../scroll/useStack'
 import Nav from './sections/Nav'
 import Cap01Hero from './chapters/Cap01Hero'
 import Cap02Janela from './chapters/Cap02Janela'
@@ -11,9 +12,13 @@ import Footer from './sections/Footer'
 
 export default function Landing() {
   useLenis()
+  useStack()
   return (
     <>
       <Nav />
+      {/* Todos os capítulos são irmãos diretos, compartilhando o mesmo
+          containing block — é isso que dá a cada um espaço de percurso pra
+          grudar em top:0 e ser coberto pelo próximo. Ver src/scroll/useStack.js. */}
       <Cap01Hero />
       <Cap02Janela />
       <Cap03Prova />

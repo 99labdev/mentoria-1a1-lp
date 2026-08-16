@@ -26,7 +26,7 @@ const STACK = [
 
 export default function Cap06Formato() {
   return (
-    <section className="chapter" id="formato" data-chapter="6">
+    <section className="chapter chapter--flow" id="formato" data-chapter="6">
       <div className="chapter-inner">
         <div className="veil">
           <span className="chapter-num">06 / 07</span>
