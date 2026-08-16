@@ -1,3 +1,11 @@
-// A migração do quiz acontece na Task 8. Por enquanto o markup estático
-// segue no aplicar/index.html e este entry só carrega o CSS base.
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
 import './styles/base.css'
+import './styles/aplicar.css'
+import Quiz from './aplicar/Quiz'
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <Quiz />
+  </StrictMode>
+)

@@ -6,6 +6,9 @@ const r = (p) => fileURLToPath(new URL(p, import.meta.url))
 
 export default defineConfig({
   plugins: [react()],
+  optimizeDeps: {
+    include: ['intl-tel-input', 'intl-tel-input/utils'],
+  },
   build: {
     rollupOptions: {
       input: {

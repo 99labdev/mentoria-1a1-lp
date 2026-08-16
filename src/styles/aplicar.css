@@ -1,0 +1,82 @@
+/* Quiz /aplicar/ — visual novo, na linguagem da landing (base.css).
+   Nenhuma cor nova: só os tokens de :root em base.css. */
+
+.aplicar{position:relative;min-height:100dvh}
+
+.progress-track{position:fixed;top:0;left:0;right:0;height:3px;background:var(--bg3);z-index:10}
+.progress-track .progress{height:100%;width:0;background:var(--coral);transition:width .4s ease}
+
+.screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:28px;opacity:0;pointer-events:none;transform:translateY(18px);transition:opacity .4s ease,transform .4s ease}
+.screen.active{opacity:1;pointer-events:auto;transform:translateY(0)}
+.screen.leaving{opacity:0;transform:translateY(-18px)}
+.inner{width:100%;max-width:620px}
+
+.brand{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-bottom:26px}
+.brand .c{color:var(--coral)}
+.step-label{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.09em;color:var(--coral);margin-bottom:14px;text-transform:uppercase}
+.aplicar h1{font-family:'Raleway',sans-serif;font-weight:800;font-size:clamp(26px,4.4vw,40px);line-height:1.14;letter-spacing:-.01em;margin-bottom:14px}
+.aplicar .hot{font-family:'Raleway',sans-serif;font-weight:800;color:var(--coral);font-style:italic;display:inline-block}
+.aplicar .sub{color:var(--ink2);font-size:16px;max-width:480px;margin-bottom:28px}
+.aplicar .hint{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);margin-top:12px;letter-spacing:.02em}
+
+.input-wrap{margin-top:6px}
+.aplicar input,.aplicar textarea{width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:3px;color:var(--ink);font-family:'Raleway',sans-serif;font-size:18px;padding:15px 18px;outline:none;transition:border-color .18s}
+.aplicar input:focus,.aplicar textarea:focus{border-color:var(--coral)}
+.aplicar textarea{min-height:110px;resize:vertical}
+.aplicar ::placeholder{color:var(--muted)}
+
+.options{display:flex;flex-direction:column;gap:9px;margin-top:6px}
+.opt{display:flex;align-items:center;gap:14px;background:rgba(41,42,37,.72);backdrop-filter:blur(8px);border:1px solid var(--border);border-radius:6px;padding:13px 18px;cursor:pointer;font-size:15px;color:var(--ink2);transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--muted)}
+.opt.selected{border-color:var(--coral);background:var(--bg3);color:var(--ink)}
+.opt .key{font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid var(--border);border-radius:3px;padding:2px 7px;color:var(--muted);flex-shrink:0}
+.opt.selected .key{border-color:var(--coral);color:var(--coral)}
+
+.actions{display:flex;align-items:center;gap:18px;margin-top:24px;flex-wrap:wrap}
+.aplicar .btn{display:inline-flex;align-items:center;gap:10px;background:var(--coral);color:#1B1330;font-weight:700;font-size:16px;padding:15px 32px;border-radius:2px;border:none;cursor:pointer;font-family:'Raleway',sans-serif;transition:background .18s,box-shadow .18s;box-shadow:0 0 0 rgba(176,120,255,0)}
+.aplicar .btn:hover{background:var(--coral-h);box-shadow:0 0 40px rgba(176,120,255,.45)}
+.aplicar .btn.light{background:var(--ink);color:var(--void)}
+.aplicar .btn.light:hover{background:#fff;box-shadow:none}
+.enter-hint{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted)}
+.enter-hint b{color:var(--ink2);font-weight:500}
+.error-msg{color:var(--coral-h);font-family:'IBM Plex Mono',monospace;font-size:12.5px;margin-top:10px}
+
+.nav{position:fixed;bottom:26px;right:26px;display:none;gap:8px;z-index:10}
+.nav.show{display:flex}
+.nav button{background:var(--bg2);border:1px solid var(--border);border-radius:3px;color:var(--ink2);width:42px;height:42px;font-size:16px;cursor:pointer;transition:background .15s}
+.nav button:hover:not(:disabled){background:var(--bg3);color:var(--ink)}
+.nav button:disabled{opacity:.35;cursor:default}
+
+.final-check{width:58px;height:58px;border-radius:50%;border:2px solid var(--coral);display:flex;align-items:center;justify-content:center;color:var(--coral);font-size:24px;margin-bottom:24px}
+a.wpp{display:inline-flex;align-items:center;gap:10px;background:var(--coral);color:#1B1330;font-weight:700;font-size:16px;padding:16px 32px;border-radius:2px;text-decoration:none;transition:background .18s,box-shadow .18s;margin-top:6px;box-shadow:0 0 0 rgba(176,120,255,0)}
+a.wpp:hover{background:var(--coral-h);box-shadow:0 0 40px rgba(176,120,255,.45)}
+
+/* intl-tel-input — tema escuro (classnames da v29 do pacote) */
+.iti{width:100%}
+.iti__selected-dial-code{color:var(--ink)}
+.iti__country-selector{background:var(--bg2)}
+.iti__country-list{background:var(--bg2);border:1px solid var(--border);color:var(--ink);border-radius:6px;overflow:hidden}
+.iti__search-input{background:var(--bg3);color:var(--ink);border:none;border-bottom:1px solid var(--border)}
+.iti__search-input::placeholder{color:var(--muted)}
+.iti__country-name{color:var(--ink)}
+.iti__country:hover,.iti__country.iti__highlight{background:var(--bg3)}
+
+@media(max-width:600px){
+  .screen{padding:20px}
+  .aplicar h1{font-size:clamp(22px,7vw,30px);margin-bottom:10px}
+  .aplicar .sub{font-size:14.5px;margin-bottom:20px}
+  .options{gap:8px}
+  .opt{padding:12px 14px;font-size:14px}
+  .actions{margin-top:18px;gap:12px}
+  .aplicar .btn{padding:13px 26px;font-size:15px}
+  .aplicar input,.aplicar textarea{font-size:16px;padding:13px 16px}
+  .aplicar textarea{min-height:92px}
+}
+
+@media(max-height:680px){
+  .aplicar h1{font-size:clamp(22px,4vw,30px);margin-bottom:10px}
+  .aplicar .sub{margin-bottom:18px}
+  .options{gap:7px}
+  .opt{padding:11px 16px}
+  .actions{margin-top:16px}
+}
