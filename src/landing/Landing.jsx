@@ -1,11 +1,9 @@
 import { useLenis } from '../scroll/useLenis'
 import Nav from './sections/Nav'
-import Hero from './sections/Hero'
-import Ticker from './sections/Ticker'
-import Janela from './sections/Janela'
-import Prova from './sections/Prova'
-import Checks from './sections/Checks'
-import Metodo from './sections/Metodo'
+import Cap01Hero from './chapters/Cap01Hero'
+import Cap02Janela from './chapters/Cap02Janela'
+import Cap03Prova from './chapters/Cap03Prova'
+import Cap04Metodo from './chapters/Cap04Metodo'
 import CtaLine from './sections/CtaLine'
 import Mentor from './sections/Mentor'
 import Formato from './sections/Formato'
@@ -18,12 +16,10 @@ export default function Landing() {
   return (
     <>
       <Nav />
-      <Hero />
-      <Ticker />
-      <Janela />
-      <Prova />
-      <Checks />
-      <Metodo />
+      <Cap01Hero />
+      <Cap02Janela />
+      <Cap03Prova />
+      <Cap04Metodo />
       <CtaLine />
       <Mentor />
       <Formato />

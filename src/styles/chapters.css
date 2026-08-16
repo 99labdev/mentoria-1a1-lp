@@ -1,0 +1,38 @@
+/* Cada capítulo ocupa a tela inteira. O conteúdo fica acima da cena (z-index 1);
+   o canvas vive em z-index -1 (classe .scene, em base.css). */
+.chapter{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:96px 0}
+.chapter-inner{max-width:1180px;margin:0 auto;padding:0 32px;width:100%}
+.chapter-num{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;color:var(--amarelo);display:block;margin-bottom:18px}
+.chapter-title{font-family:'Raleway',sans-serif;font-weight:800;font-size:clamp(48px,9vw,140px);line-height:.94;letter-spacing:-.02em;margin-bottom:28px}
+.chapter-lead{color:var(--ink2);font-size:clamp(17px,1.5vw,21px);max-width:620px;margin-bottom:16px}
+.chapter-split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+@media(max-width:900px){.chapter-split{grid-template-columns:1fr;gap:40px}}
+.chapter-figure{border:1px solid var(--border);border-radius:6px;overflow:hidden;aspect-ratio:4/5;background:var(--bg2)}
+.chapter-figure img{width:100%;height:100%;object-fit:cover;display:block}
+.kicker{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:14px}
+.kicker.coral{color:var(--coral)}
+.hot{font-family:'Raleway',sans-serif;font-weight:800;color:var(--coral);font-style:italic;display:inline-block}
+b{color:var(--ink);font-weight:700}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 32px}
+.badge{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink2);border:1px solid var(--border);border-radius:999px;padding:8px 16px;background:rgba(41,42,37,.6);backdrop-filter:blur(6px)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--coral);color:#1B1330;font-family:'Raleway',sans-serif;font-weight:700;font-size:16px;padding:18px 36px;border-radius:3px;border:none;cursor:pointer;transition:background .18s,box-shadow .18s;box-shadow:0 0 0 rgba(176,120,255,0)}
+.btn:hover{background:var(--coral-h);box-shadow:0 0 40px rgba(176,120,255,.45)}
+.btn .arr{transition:transform .18s}
+.btn:hover .arr{transform:translateX(4px)}
+.micro{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.04em;color:var(--muted);margin-top:14px}
+.micro .dot{color:var(--coral)}
+.stat-halo{aspect-ratio:1;border-radius:50%;border:2px solid var(--coral);box-shadow:0 0 120px rgba(176,120,255,.4), inset 0 0 80px rgba(176,120,255,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;max-width:380px;margin:0 auto}
+.stat-halo .lbl{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--ink2);text-transform:uppercase}
+.stat-halo .big{font-family:'Raleway',sans-serif;font-weight:800;font-size:clamp(48px,7vw,84px);color:var(--coral);font-style:italic}
+.stat-halo .sub2{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--muted);letter-spacing:.06em}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:40px 0}
+@media(max-width:760px){.checks{grid-template-columns:1fr}}
+.check{display:flex;gap:14px;align-items:flex-start;background:rgba(41,42,37,.72);backdrop-filter:blur(8px);border:1px solid var(--border);border-radius:6px;padding:18px 20px;font-size:14.5px;color:var(--ink2)}
+.check .ic{color:var(--coral);font-family:'IBM Plex Mono',monospace;flex-shrink:0;margin-top:1px}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+@media(max-width:900px){.cards3{grid-template-columns:1fr}}
+.mcard{background:rgba(41,42,37,.72);backdrop-filter:blur(8px);border:1px solid var(--border);border-radius:6px;padding:28px 24px}
+.mcard .num{font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid var(--border);border-radius:3px;padding:3px 8px;color:var(--coral);display:inline-block;margin-bottom:16px}
+.mcard h3{font-family:'Raleway',sans-serif;font-weight:700;font-size:18px;margin-bottom:10px}
+.mcard p{font-size:14px;color:var(--ink2)}
