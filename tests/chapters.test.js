@@ -41,11 +41,11 @@ test('keyframeAt interpola entre capítulos vizinhos', () => {
   const meio = keyframeAt(CHAPTERS[0].range[1] / 2)
   const a = CHAPTERS[0].monolith.position
   const b = CHAPTERS[1].monolith.position
-  // no meio do range do capítulo 1, x fica entre as duas pontas
-  const menor = Math.min(a[0], b[0])
-  const maior = Math.max(a[0], b[0])
-  expect(meio.position[0]).toBeGreaterThanOrEqual(menor)
-  expect(meio.position[0]).toBeLessThanOrEqual(maior)
+  // no meio do range do capítulo 1 (t=0.5), x é exatamente o lerp entre as pontas
+  const esperado = a[0] + (b[0] - a[0]) * 0.5
+  expect(meio.position[0]).toBeCloseTo(esperado, 5)
+  expect(meio.position[0]).not.toBe(a[0])
+  expect(meio.position[0]).not.toBe(b[0])
   expect(meio.chapterIndex).toBe(0)
 })
 

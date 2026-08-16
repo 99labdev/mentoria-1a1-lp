@@ -8,7 +8,6 @@
   --border:#3A3B31;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-.backdrop{position:fixed;inset:0;z-index:-1;pointer-events:none}
 body{background:var(--void);color:var(--ink);font-family:'Raleway',sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
 
 /* Véu obrigatório atrás de todo bloco de texto: o contraste não pode
