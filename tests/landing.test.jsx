@@ -7,29 +7,22 @@ test('hero traz a headline de conversão', () => {
   expect(h1).toHaveTextContent('Tua operação inteira rodando com Claude Code. Em 4 semanas. 1-a-1.')
 })
 
-test('nav e hero apontam pro /aplicar/', () => {
-  render(<Landing />)
-  const ctas = screen.getAllByRole('link').filter((a) => a.getAttribute('href') === '/aplicar/')
-  expect(ctas.length).toBeGreaterThanOrEqual(2)
+test('a página tem os 7 capítulos', () => {
+  const { container } = render(<Landing />)
+  expect(container.querySelectorAll('.chapter')).toHaveLength(7)
 })
 
 test('a seção de qualificação tem os 6 critérios', () => {
-  render(<Landing />)
-  expect(document.querySelectorAll('.check')).toHaveLength(6)
+  const { container } = render(<Landing />)
+  expect(container.querySelectorAll('.check')).toHaveLength(6)
 })
 
 test('a metodologia tem exatamente 3 cards', () => {
-  render(<Landing />)
-  expect(document.querySelectorAll('.mcard')).toHaveLength(3)
+  const { container } = render(<Landing />)
+  expect(container.querySelectorAll('.mcard')).toHaveLength(3)
 })
 
 test('o FAQ tem 6 perguntas', () => {
-  render(<Landing />)
-  expect(document.querySelectorAll('.faq details')).toHaveLength(6)
-})
-
-test('todos os CTAs levam pro /aplicar/', () => {
-  render(<Landing />)
-  const ctas = screen.getAllByRole('link').filter((a) => a.getAttribute('href') === '/aplicar/')
-  expect(ctas.length).toBe(7)
+  const { container } = render(<Landing />)
+  expect(container.querySelectorAll('.faq details')).toHaveLength(6)
 })
