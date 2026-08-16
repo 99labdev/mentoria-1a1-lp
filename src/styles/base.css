@@ -10,13 +10,10 @@
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:var(--void);color:var(--ink);font-family:'Raleway',sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
 
-/* Véu obrigatório atrás de todo bloco de texto: o contraste não pode
-   depender do que a cena 3D estiver mostrando naquele frame. */
+/* Vinheta sutil atrás de todo bloco de texto pra reforçar contraste. */
 .veil{position:relative}
 .veil::before{content:"";position:absolute;inset:-24px -32px;background:radial-gradient(80% 70% at 50% 50%, rgba(11,12,10,.92) 0%, rgba(11,12,10,.72) 55%, rgba(11,12,10,0) 100%);z-index:-1;pointer-events:none}
 
-/* A cena vive atrás de tudo e nunca captura evento. */
-.scene{position:fixed;inset:0;z-index:-1;pointer-events:none}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1080px;margin:0 auto;padding:0 24px}

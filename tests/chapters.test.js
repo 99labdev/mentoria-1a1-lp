@@ -1,4 +1,4 @@
-import { CHAPTERS, keyframeAt } from '../src/three/chapters'
+import { CHAPTERS, keyframeAt } from '../src/scroll/chapters'
 
 test('são 7 capítulos, em ordem', () => {
   expect(CHAPTERS).toHaveLength(7)
