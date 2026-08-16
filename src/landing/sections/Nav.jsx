@@ -15,7 +15,7 @@ export default function Nav() {
       <div className="wrap">
         <a href="#"><img className="logo" src="/img/99lab-logo-light.png" alt="99LabDev" /></a>
         <div className="links">
-          <a href="#janela" onClick={(e) => handleAnchorClick(e, 'janela')}>A janela</a>
+          <a href="#janela" onClick={(e) => handleAnchorClick(e, 'janela')}>Por que agora</a>
           <a href="#metodo" onClick={(e) => handleAnchorClick(e, 'metodo')}>Metodologia</a>
           <a href="#formato" onClick={(e) => handleAnchorClick(e, 'formato')}>Formato</a>
           <a href="#mentor" onClick={(e) => handleAnchorClick(e, 'mentor')}>Mentor</a>
