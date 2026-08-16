@@ -10,24 +10,31 @@
    passa pela tela via scroll comum — mas mantém z-index crescente (por
    isso position:relative e não static: z-index só funciona em elemento
    posicionado) pra ainda deslizar por cima do capítulo anterior.
-   Ver src/scroll/useStack.js pro encolher/escurecer via ScrollTrigger. */
-.chapter{position:sticky;top:0;z-index:1;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:44px 0;background:var(--bg);border-radius:24px 24px 0 0}
+   transform-origin:center top garante que o scale (ver useStack.js) encolha
+   pra "trás/pra cima", não pro centro — senão a camada coberta parece
+   encolher pra dentro em vez de recuar. box-shadow é a leitura de
+   profundidade mais importante do efeito: cada capítulo projeta sombra pra
+   cima, sobre o que ainda está visível dele mesmo (o capítulo anterior,
+   grudado logo atrás) enquanto desliza por cima. Fundo alterna --bg/--bg2
+   pra dar leitura de camada mesmo antes do blur/escurecimento entrarem.
+   Ver src/scroll/useStack.js pro encolher/desfocar/escurecer via ScrollTrigger. */
+.chapter{position:sticky;top:0;z-index:1;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:44px 0;background:var(--bg);border-radius:24px 24px 0 0;transform-origin:center top;box-shadow:0 -24px 60px rgba(0,0,0,.55),0 -1px 0 var(--border)}
 .chapter--flow{position:relative;border-radius:0}
-.chapter[data-chapter="1"]{z-index:1}
-.chapter[data-chapter="2"]{z-index:2}
+.chapter[data-chapter="1"]{z-index:1;box-shadow:none}
+.chapter[data-chapter="2"]{z-index:2;background:var(--bg2)}
 .chapter[data-chapter="3"]{z-index:3}
-.chapter[data-chapter="4"]{z-index:4}
+.chapter[data-chapter="4"]{z-index:4;background:var(--bg2)}
 .chapter[data-chapter="5"]{z-index:5}
-.chapter[data-chapter="6"]{z-index:6}
+.chapter[data-chapter="6"]{z-index:6;background:var(--bg2)}
 .chapter[data-chapter="7"]{z-index:7}
-.chapter[data-chapter="8"]{z-index:8}
+.chapter[data-chapter="8"]{z-index:8;background:var(--bg2)}
 .chapter[data-chapter="9"]{z-index:9}
-.chapter[data-chapter="10"]{z-index:10}
+.chapter[data-chapter="10"]{z-index:10;background:var(--bg2)}
 @media(max-width:760px){
-  .chapter{position:static;border-radius:0}
+  .chapter{position:static;border-radius:0;box-shadow:none}
 }
 @media(prefers-reduced-motion:reduce){
-  .chapter{position:static;border-radius:0;transform:none;filter:none}
+  .chapter{position:static;border-radius:0;transform:none;filter:none;box-shadow:none}
 }
 .chapter-inner{max-width:1180px;margin:0 auto;padding:0 32px;width:100%}
 .chapter-num{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;color:var(--amarelo);display:block;margin-bottom:18px}

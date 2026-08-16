@@ -7,10 +7,15 @@ gsap.registerPlugin(ScrollTrigger)
 
 // Empilhamento: o CSS (.chapter{position:sticky}) já gruda cada capítulo
 // e deixa o próximo cobri-lo (z-index crescente). Aqui só o refinamento:
-// o capítulo que está sendo coberto encolhe e escurece.
-// .chapter--flow (capítulos densos demais pra caber numa viewport, ver
-// chapters.css) não gruda — já sai de cena rolando normalmente, então não
-// precisa do encolher/escurecer nele mesmo (mas ainda cobre o anterior).
+// o capítulo que está sendo coberto recua — desfoca, escurece bem pouco e
+// encolhe sutilmente — pra ler como "camada atrás", não como "sujo".
+// scrub numérico (em vez de scrub:true) dá um pouco de inércia ao
+// acompanhamento: o valor persegue o scroll com um leve atraso suave, em
+// vez de travar 1:1 no pixel — é o que tira a sensação mecânica.
+// .chapter--flow (escape hatch pra um capítulo que não caiba numa
+// viewport, ver chapters.css) não gruda — já sai de cena rolando
+// normalmente, então não precisa do recuo nele mesmo (mas ainda cobre o
+// anterior).
 export function useStack() {
   useLayoutEffect(() => {
     if (prefersReducedMotion()) return
@@ -24,12 +29,12 @@ export function useStack() {
           if (!proximo || chapter.classList.contains('chapter--flow')) return
           gsap.fromTo(
             chapter,
-            { scale: 1, filter: 'brightness(1)' },
+            { scale: 1, filter: 'blur(0px) brightness(1)' },
             {
-              scale: 0.92,
-              filter: 'brightness(0.5)',
-              ease: 'none',
-              scrollTrigger: { trigger: proximo, start: 'top bottom', end: 'top top', scrub: true },
+              scale: 0.96,
+              filter: 'blur(6px) brightness(0.72)',
+              ease: 'power1.out',
+              scrollTrigger: { trigger: proximo, start: 'top bottom', end: 'top top', scrub: 0.6 },
             }
           )
         })
