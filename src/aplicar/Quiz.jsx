@@ -28,7 +28,7 @@ export default function Quiz() {
   useEffect(() => {
     const qs = new URLSearchParams(window.location.search)
     const utm = {}
-    ;['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach((k) => {
+    ;['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'plano'].forEach((k) => {
       const v = qs.get(k)
       if (v) utm[k] = v
     })

@@ -20,11 +20,14 @@ function respostaDe(answers, field) {
   return answers[field] || '—'
 }
 
+// ?plano= da landing (1a1 | grupo). Sem plano, a linha não entra.
+const PLANOS = { '1a1': '1-a-1 (R$ 5.000)', grupo: 'Turma (R$ 1.997)' }
+
 export function buildWhatsAppMessage(answers) {
   const primeiroNome = (answers.name || '').trim().split(/\s+/)[0] || ''
-  const resumo = Object.keys(PERGUNTAS)
-    .map((f) => `• ${PERGUNTAS[f]}: ${respostaDe(answers, f)}`)
-    .join('\n')
+  const linhas = Object.keys(PERGUNTAS).map((f) => `• ${PERGUNTAS[f]}: ${respostaDe(answers, f)}`)
+  if (PLANOS[answers.plano]) linhas.unshift(`• Formato: ${PLANOS[answers.plano]}`)
+  const resumo = linhas.join('\n')
   const abertura = primeiroNome
     ? `Fala Hudson! É o ${primeiroNome}, acabei de preencher o formulário da mentoria. Quero marcar uma call contigo.`
     : 'Fala Hudson! Acabei de preencher o formulário da mentoria. Quero marcar uma call contigo.'

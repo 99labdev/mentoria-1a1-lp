@@ -74,3 +74,9 @@ test('buildWhatsAppLink monta o link wa.me com o texto encodado', () => {
   const encoded = link.split('?text=')[1]
   expect(decodeURIComponent(encoded)).toBe(buildWhatsAppMessage(FULL_ANSWERS))
 })
+
+test('plano da URL vira linha "Formato" legível; sem plano não aparece', () => {
+  expect(buildWhatsAppMessage({ ...FULL_ANSWERS, plano: '1a1' })).toContain('• Formato: 1-a-1 (R$ 5.000)')
+  expect(buildWhatsAppMessage({ ...FULL_ANSWERS, plano: 'grupo' })).toContain('• Formato: Turma (R$ 1.997)')
+  expect(buildWhatsAppMessage(FULL_ANSWERS)).not.toContain('Formato')
+})
