@@ -1,28 +1,17 @@
 import { render, screen } from '@testing-library/react'
 import Landing from '../src/landing/Landing'
+import { APPLY, NAV } from '../src/landing/content'
 
-test('hero traz a headline de conversão', () => {
-  render(<Landing />)
-  const h1 = screen.getByRole('heading', { level: 1 })
-  expect(h1).toHaveTextContent('Tua operação inteira rodando com Claude Code. Em 4 semanas. 1-a-1.')
-})
+beforeEach(() => { globalThis.fetch = () => Promise.resolve({ ok: false }) })
 
-test('a página tem os 10 capítulos', () => {
+test('a landing tem a promessa, as seções do menu e a aplicação certa', () => {
   const { container } = render(<Landing />)
-  expect(container.querySelectorAll('.chapter')).toHaveLength(10)
-})
-
-test('a seção de qualificação tem os 6 critérios', () => {
-  const { container } = render(<Landing />)
-  expect(container.querySelectorAll('.check')).toHaveLength(6)
-})
-
-test('a metodologia tem exatamente 3 cards', () => {
-  const { container } = render(<Landing />)
-  expect(container.querySelectorAll('.mcard')).toHaveLength(3)
-})
-
-test('o FAQ tem 6 perguntas', () => {
-  const { container } = render(<Landing />)
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Tua operação inteira rodando com Claude Code')
+  for (const [, id] of NAV) expect(container.querySelector(`#${id}`)).toBeInTheDocument()
+  expect(container.querySelectorAll('#pra-quem li')).toHaveLength(6)
   expect(container.querySelectorAll('.faq details')).toHaveLength(6)
+  const ctas = [...container.querySelectorAll('a.btn')]
+  expect(ctas).toHaveLength(4)
+  for (const a of ctas) expect(a).toHaveAttribute('href', APPLY)
+  expect(container).not.toHaveTextContent('R$')
 })
